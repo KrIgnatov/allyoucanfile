@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All You Can File</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B6E79">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+/* All You Can File — white ground, petrol brand (#0B6E79), file types keep their familiar colours. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E1416);--ink:light-dark(#111827,#E8EEF0);--mut:light-dark(#6B7280,#9AA8AE);--line:light-dark(#E5E7EB,#26333A);--soft:light-dark(#F3F4F6,#1A2326);--soft2:light-dark(#F7F7F8,#141C1F);
+--p:light-dark(#0B6E79,#4FB9C4);--pd:light-dark(#07525A,#7FD3DB);--tint:light-dark(#E3F3F4,#12363A);--on-p:light-dark(#FFFFFF,#06272B);
+--desk:light-dark(#EEF0F3,#070A0B);--ok:light-dark(#13643F,#6FD3A0);--okbg:light-dark(#E9F7F0,#11291E);--warn:#D93A3A;
+--safe-b:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.b1{background:var(--p);color:var(--on-p)}.b1:hover{background:var(--pd)}
+.b2{background:var(--tint);color:var(--pd)}
+.b3{background:var(--soft);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+h1.t{margin:0;padding:22px 0 6px;font-size:28px;font-weight:800;letter-spacing:-.01em}
+h2.s{margin:22px 0 8px;font-size:14px;font-weight:700;color:var(--mut)}
+.srch{display:flex;align-items:center;gap:10px;height:48px;border-radius:14px;background:var(--soft);padding:0 14px;color:var(--mut)}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink);min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* views + nav */
+.view{padding-bottom:calc(110px + var(--safe-b))}
+nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav.bn .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:72px}
+nav.bn button{flex-direction:column;gap:3px;font-size:12px;color:var(--mut);border-radius:0;height:72px}
+nav.bn button span{height:30px;width:58px;border-radius:15px;display:grid;place-items:center}
+nav.bn button[aria-current=page]{color:var(--pd);font-weight:800}
+nav.bn button[aria-current=page] span{background:var(--tint)}
+.fab{position:fixed;right:max(20px,calc(50vw - 360px));bottom:calc(92px + var(--safe-b));z-index:4;width:62px;height:62px;border-radius:19px;background:var(--p);color:var(--on-p);box-shadow:0 10px 24px rgba(11,110,121,.35);padding:0}
+.fab .ic{width:28px;height:28px}
+
+/* home */
+.top{display:flex;align-items:center;gap:12px;padding-top:18px}
+.logo{width:40px;height:40px;border-radius:11px;flex:none;display:block}
+.top h1{margin:0;font-size:21px;font-weight:800;flex:1;letter-spacing:-.01em}
+.avatar{width:44px;height:44px;border-radius:50%;padding:0;background:var(--soft);color:var(--mut);position:relative}
+.avatar i{position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);background:#9AA}
+.avatar.on i{background:#22A06B}.avatar.off i{background:var(--warn)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.quick button{flex-direction:column;height:86px;border-radius:16px;background:var(--soft);font-size:12.5px;gap:6px;padding:0 4px;text-align:center;line-height:1.2}
+.quick button:first-child{background:var(--p);color:var(--on-p)}
+.quick .ic{width:26px;height:26px}
+.rowh{display:flex;align-items:baseline;margin:24px 0 10px}.rowh h2{margin:0;font-size:17px;font-weight:800;flex:1}
+.rowh button{min-height:36px;padding:0 6px;color:var(--p);font-size:14px}
+.recent{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.card{flex:none;width:122px;scroll-snap-align:start;text-align:left;display:block;padding:0;min-height:0;border-radius:0;font-weight:400}
+.thumb{height:154px;border-radius:12px;background:var(--soft2);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb .ph{position:absolute;inset:14px 12px auto;display:flex;flex-direction:column;gap:6px}
+.thumb .ph i{display:block;height:5px;border-radius:3px;background:var(--line)}.thumb .ph i:first-child{height:7px;width:70%}
+.thumb .tg{position:absolute;left:8px;bottom:8px}
+.card b{display:block;font-size:13px;font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{font-size:12px;color:var(--mut)}
+.tg{font-size:10px;font-weight:800;color:#fff;border-radius:5px;padding:2px 6px;letter-spacing:.02em}
+.hero{margin-top:22px;border-radius:20px;background:var(--tint);padding:22px;display:flex;flex-direction:column;gap:10px;color:var(--pd)}
+.hero h2{margin:0;font-size:20px;color:var(--ink)}.hero p{margin:0;color:var(--mut);font-size:14px}
+.drop.over{outline:3px dashed var(--p);outline-offset:-8px}
+
+/* list rows */
+ul.fl{list-style:none;margin:0;padding:0}
+ul.fl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+.ft{width:38px;height:46px;border-radius:6px;color:#fff;font-size:9px;font-weight:800;display:grid;place-items:end center;padding-bottom:6px;position:relative;overflow:hidden}
+.ft::after{content:"";position:absolute;top:0;right:0;border-width:0 10px 10px 0;border-style:solid;border-color:var(--bg) var(--bg) rgba(0,0,0,.25) rgba(0,0,0,.25)}
+.fn{text-align:left;justify-content:flex-start;padding:6px 0;display:block;border-radius:0;font-weight:400}
+.fn b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn small{color:var(--mut);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ra{display:flex}.ra button{width:42px;padding:0;color:var(--mut)}
+.ra .star.on{color:#F5A524}.ra .star.on .ic{fill:#F5A524}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.chips button{flex:none;min-height:38px;border-radius:99px;border:1px solid var(--line);font-size:14px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sync{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;background:var(--soft);color:var(--mut);width:100%;justify-content:flex-start;text-align:left;min-height:44px}
+.sync.on{background:var(--okbg);color:var(--ok)}.sync.auth,.sync.err{background:light-dark(#FDECEC,#2A1414);color:light-dark(#A12626,#F19C9C)}
+.empty{color:var(--mut);padding:28px 0;text-align:center}
+
+/* tools */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tgrid button{height:96px;border-radius:16px;background:var(--tint);color:var(--pd);flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px;font-size:13.5px;text-align:left;line-height:1.2}
+.tgrid button:first-child{background:var(--p);color:var(--on-p)}
+.tl button{width:100%;justify-content:flex-start;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;min-height:60px}
+.tl .bx{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--p);flex:none}
+.tl b{display:block;font-size:15px}.tl small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+</style>
+</head>
+<body>
+
+<main id="v-home" class="view drop" aria-label="Начало">
+ <div class="wrap">
+  <div class="top">
+   <img class="logo" src="icon-192.png" alt="" width="40" height="40">
+   <h1>All You Can File</h1>
+   <button class="avatar" id="acct" aria-label="Акаунт и настройки"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg><i></i></button>
+  </div>
+  <label class="srch" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="Търси файлове" aria-label="Търси файлове"></label>
+  <div class="quick">
+   <button data-act="scan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Сканирай</button>
+   <button data-act="open"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Отвори</button>
+   <button data-act="merge"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><path d="M11 8h4v3"/></svg>Обедини</button>
+   <button data-act="sign"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-3 5-3M3 21h18"/></svg>Подпиши</button>
+  </div>
+  <div id="homeEmpty" class="hero" hidden>
+   <h2>Добре дошъл!</h2>
+   <p>Отвори файл от телефона, сканирай документ или сподели файл от Viber, Messenger, WhatsApp или имейл към All You Can File. Всичко отворено ще се появи тук.</p>
+   <div><button class="b1" data-act="open">Отвори първия файл</button></div>
+  </div>
+  <div id="recentBox"><div class="rowh"><h2>Последни</h2><button data-go="hist">Всички</button></div><div class="recent" id="recent"></div></div>
+  <div id="favBox"><div class="rowh"><h2>Любими</h2></div><ul class="fl" id="favs"></ul></div>
+ </div>
+</main>
+
+<main id="v-hist" class="view" aria-label="История" hidden>
+ <div class="wrap">
+  <h1 class="t">История</h1>
+  <button class="sync" id="sync"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></svg><span>Свързване…</span></button>
+  <label class="srch" style="margin-top:12px"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Търси в историята" aria-label="Търси в историята"></label>
+  <div class="chips" id="chips" role="group" aria-label="Филтър"></div>
+  <div id="hlist"></div>
+  <div class="empty" id="hEmpty" hidden>Още няма отворени файлове.</div>
+  <div style="text-align:center;margin-top:18px"><button class="b3" id="clearH">Изчисти историята</button></div>
+ </div>
+</main>
+
+<main id="v-tools" class="view" aria-label="Инструменти" hidden>
+ <div class="wrap">
+  <h1 class="t">Инструменти</h1>
+  <p style="margin:0;color:var(--mut);font-size:14px">Всичко работи на устройството ти. Файловете не се качват никъде, освен в твоя Google Drive, ако си го включил.</p>
+  <h2 class="s">Създай PDF</h2>
+  <div class="tgrid">
+   <button data-act="scan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Сканирай</button>
+   <button data-act="img2pdf"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4"/></svg>Снимки в PDF</button>
+   <button data-act="merge"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><path d="M11 8h4v3"/></svg>Обедини PDF</button>
+  </div>
+  <h2 class="s">Работа с PDF</h2>
+  <div class="tl">
+   <button data-act="sign"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-3 5-3M3 21h18"/></svg></span><span><b>Подпиши</b><small>Запазеният ти подпис с едно докосване</small></span></button>
+   <button data-act="compress"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span><b>Намали размера</b><small>За да мине по имейл и Viber</small></span></button>
+   <button data-act="pages"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 3h7v9H4zM13 3h7v9h-7zM4 14h7v7H4zM13 14h7v7h-7z"/></svg></span><span><b>Подреди страници</b><small>Размести, завърти, изтрий, извади страници</small></span></button>
+   <button data-act="ocrcam"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span><span><b>Текст от камерата</b><small>Огради абзац и го копирай като текст</small></span></button>
+   <button data-act="ocrimg"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 10h8M8 14h5"/></svg></span><span><b>Текст от снимка</b><small>Разпознай текст от снимка в галерията</small></span></button>
+  </div>
+  <h2 class="s">Други</h2>
+  <div class="tl">
+   <button data-act="open"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v4M12 10v2M12 14v2"/></svg></span><span><b>Отвори архив или друг файл</b><small>.zip, аудио, видео, .heic, текст и още</small></span></button>
+   <button data-act="heic"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 12l2 2 4-4"/></svg></span><span><b>Снимка от iPhone в JPG</b><small>.heic към .jpg</small></span></button>
+   <button data-act="settings"><span class="bx"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg></span><span><b>Настройки и синхронизиране</b><small>Google акаунт, тема, копия в облака</small></span></button>
+  </div>
+ </div>
+</main>
+
+<button class="fab" id="fab" aria-label="Сканирай документ"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></button>
+<nav class="bn" aria-label="Основно меню"><div class="in">
+ <button data-go="home" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Начало</button>
+ <button data-go="hist"><span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>История</button>
+ <button data-go="tools"><span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span>Инструменти</button>
+</div></nav>
+<input type="file" id="pick" hidden>
+<input type="file" id="pickMany" multiple hidden>
+
+<style>
+/* full-screen layers */
+.layer{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--desk)}
+.vb{background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:6px max(1vw,6px);padding-top:max(6px,env(safe-area-inset-top))}
+.vb .nm{flex:1;padding:0 6px;overflow:hidden}
+.vb .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vb .nm small{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb .ib{width:44px;padding:0;color:var(--ink)}
+.vb .ib.on{background:var(--tint);color:var(--pd)}
+#stage{flex:1;overflow:auto;padding:14px 10px 130px;-webkit-overflow-scrolling:touch;position:relative}
+.pg{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%}
+.pg .ov{pointer-events:none}
+.drawing .pg{touch-action:none;cursor:crosshair}
+.night .pg canvas.base{filter:invert(1) hue-rotate(180deg)}.night .pg{background:#111}
+#pcount{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:rgba(17,24,39,.82);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;z-index:2;pointer-events:none;transition:opacity .3s}
+.bar{position:absolute;left:10px;right:10px;bottom:calc(14px + var(--safe-b));max-width:620px;margin:0 auto;background:var(--bg);border-radius:20px;box-shadow:0 8px 28px rgba(17,24,39,.2);display:flex;gap:2px;padding:6px;overflow-x:auto;z-index:3}
+.bar button{flex:1 0 auto;min-width:64px;flex-direction:column;gap:3px;height:58px;font-size:11.5px;padding:0 6px;border-radius:14px;color:var(--ink)}
+.bar button.pri,.bar button[aria-pressed=true]{background:var(--tint);color:var(--pd);font-weight:800}
+.bar .sw{flex:none;min-width:0;width:34px;height:34px;border-radius:50%;margin:12px 3px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:0}
+.bar .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--p)}
+.sbar{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;align-items:center}
+.sbar input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.sres{background:var(--bg);max-height:40vh;overflow:auto;border-bottom:1px solid var(--line)}
+.sres button{display:block;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--line);font-weight:400;font-size:14px;padding:8px 14px}
+.sres mark{background:#FFE27A;color:#111}
+.paper{background:#fff;color:#1a1a1a;max-width:860px;margin:0 auto;padding:clamp(18px,5vw,64px);box-shadow:0 1px 3px rgba(0,0,0,.18);font:16px/1.6 Calibri,Carlito,Manrope,sans-serif;overflow-wrap:anywhere}
+.paper img{max-width:100%;height:auto}.paper table{border-collapse:collapse;max-width:100%}.paper td,.paper th{border:1px solid #bbb;padding:4px 8px;vertical-align:top}
+.paper[contenteditable=true]{outline:3px solid var(--p);outline-offset:4px}
+.txt{white-space:pre-wrap;font:14px/1.55 ui-monospace,Consolas,monospace}
+textarea.txt{width:100%;min-height:70vh;border:0;resize:vertical;display:block;background:#fff;color:#1a1a1a}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
+.tabs button{background:var(--bg);border:1px solid var(--line);white-space:nowrap;min-height:38px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--p);color:var(--on-p);border-color:var(--p)}
+.grid{overflow:auto;background:#fff;color:#1a1a1a;box-shadow:0 1px 3px rgba(0,0,0,.18);max-height:calc(100vh - 230px)}
+.grid table{border-collapse:collapse;font:13px/1.35 Calibri,Carlito,Manrope,sans-serif}
+.grid td,.grid th{border:1px solid #d9d9d9;padding:3px 6px;white-space:nowrap;min-width:60px;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.grid th{background:#f0f0ee;position:sticky;top:0;font-weight:600;color:#555;z-index:1}
+.grid td.rn{background:#f0f0ee;color:#555;position:sticky;left:0;text-align:right;min-width:40px}
+.grid td.n{text-align:right}.grid td[contenteditable=true]{background:#fffdf4}.grid td.ed{background:#E3F3F4}
+.imgv{display:block;margin:0 auto;max-width:none;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#fff}
+.media{max-width:860px;margin:30px auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+.media video{width:100%;max-height:70vh;background:#000;border-radius:12px}
+.media audio{width:100%}
+.disc{width:180px;height:180px;border-radius:40px;background:var(--tint);display:grid;place-items:center;color:var(--p)}
+.slide{background:#fff;color:#1a1a1a;max-width:860px;margin:0 auto 14px;padding:22px 26px;aspect-ratio:16/9;box-shadow:0 1px 3px rgba(0,0,0,.18);overflow:auto}
+.slide h3{margin:0 0 8px;font-size:13px;color:#888}.slide p{margin:0 0 6px}
+.msg{max-width:560px;margin:40px auto;background:var(--bg);border-radius:18px;padding:24px;border:1px solid var(--line)}
+.msg h2{margin:0 0 8px;font-size:21px}.msg p{margin:0 0 14px;color:var(--mut)}
+.zl{max-width:760px;margin:0 auto;background:var(--bg);border-radius:16px;padding:6px 14px;border:1px solid var(--line)}
+.load{max-width:420px;margin:60px auto;text-align:center;color:var(--mut)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:30%;background:var(--p);animation:ld 1.1s infinite ease-in-out}
+.prog.det i{animation:none;width:0;transition:width .3s}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+</style>
+<section id="viewer" class="layer" hidden>
+ <div class="vb">
+  <button class="ib" id="vBack" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="nm"><b id="vName"></b><small id="vMeta"></small></div>
+  <button class="ib" id="vSearch" aria-label="Търси в документа" hidden><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="ib" id="vStar" aria-label="Любим"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>
+  <button class="ib" id="vShare" aria-label="Сподели"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  <button class="ib" id="vMore" aria-label="Още"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+ </div>
+ <div class="sbar" id="sbar" hidden><input id="sIn" type="search" placeholder="Търси дума в документа" aria-label="Търси в документа"><button class="b1" id="sGo">Търси</button></div>
+ <div class="sres" id="sres" hidden></div>
+ <div id="stage"></div>
+ <div id="pcount" hidden></div>
+ <div class="bar" id="vbar"></div>
+</section>
+
+<style>
+#org .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:14px max(2vw,12px) 120px;overflow:auto;flex:1;align-content:start}
+.tile{background:var(--bg);border-radius:14px;padding:8px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tile .th{aspect-ratio:3/4;background:#fff;display:grid;place-items:center;overflow:hidden;border-radius:6px;border:1px solid var(--line)}
+.tile canvas,.tile img{max-width:100%;max-height:100%;transition:transform .2s}
+.tile .tl2{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tb{display:flex;justify-content:space-between}.tile .tb button{min-height:40px;padding:0 8px}
+.oinfo{padding:10px max(2vw,12px) 0;color:var(--mut);font-size:14px}
+</style>
+<section id="org" class="layer" hidden>
+ <div class="vb">
+  <button class="ib" id="oBack" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="nm"><b id="oTitle">Нов PDF</b><small id="oInfo"></small></div>
+  <button class="b3" id="oAddB">+ Добави</button>
+  <button class="b1" id="oSave" style="margin-left:6px">Запази PDF</button>
+ </div>
+ <div class="og" id="og"></div>
+ <input type="file" id="oAdd" multiple accept=".pdf,image/*,application/pdf" hidden>
+</section>
+
+<style>
+#scan{background:#0B0D12;color:#fff}
+#scan .vb{background:transparent;border:0;color:#fff}#scan .vb .ib{color:#fff}
+.cam{position:relative;flex:1;margin:0 12px;border-radius:18px;overflow:hidden;background:#000}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:7px 14px;border-radius:16px;font-size:13px;font-weight:700;width:max-content;max-width:88%;text-align:center}
+.shots{display:flex;align-items:center;justify-content:space-between;padding:16px 26px calc(18px + var(--safe-b))}
+.shutter{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px #0B0D12;border:5px solid #fff;padding:0}
+.stack{position:relative;width:62px;height:70px;padding:0;background:none}
+.stack img{position:absolute;left:0;top:6px;width:50px;height:62px;object-fit:cover;border-radius:5px;background:#333;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.stack span{position:absolute;right:0;top:0;min-width:24px;height:24px;border-radius:12px;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.cbox{position:relative;flex:1;margin:0 12px;display:grid;place-items:center;overflow:hidden;touch-action:none}
+.cbox canvas{max-width:100%;max-height:100%;display:block}
+.cbox svg{position:absolute;overflow:visible}
+.handle{fill:#fff;stroke:var(--p);stroke-width:3}
+.fchips{display:flex;gap:8px;justify-content:center;padding:12px 10px 0;flex-wrap:wrap}
+.fchips button{min-height:38px;border-radius:99px;border:1px solid #3F4451;color:#E5E7EB;font-size:13px}
+.fchips button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.crow{display:flex;gap:10px;padding:14px 16px calc(16px + var(--safe-b));justify-content:space-between}
+.crow button{flex:1;height:52px;border-radius:14px}
+.crow .gh{background:#1F232C;color:#fff}
+</style>
+<section id="scan" class="layer" hidden>
+ <div class="vb">
+  <button class="ib" id="scClose" aria-label="Затвори"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="nm" style="text-align:center"><b id="scTitle">Сканиране</b></div>
+  <button class="ib" id="scTorch" aria-label="Светкавица" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+  <span style="width:44px" id="scSp"></span>
+ </div>
+ <div id="scCam" style="flex:1;display:flex;flex-direction:column">
+  <div class="cam"><video id="scVideo" playsinline muted autoplay></video><div class="hint" id="scHint">Насочи камерата към документа</div></div>
+  <div class="shots">
+   <button class="stack" id="scStack" aria-label="Сканирани страници"><img id="scLast" alt="" hidden><span id="scN">0</span></button>
+   <button class="shutter" id="scShot" aria-label="Снимай"></button>
+   <button class="b1" id="scDone" style="height:50px;border-radius:14px">Готово</button>
+  </div>
+  <div style="text-align:center;padding-bottom:8px"><button id="scGallery" style="color:#cfd3da;font-size:14px;min-height:36px">или избери снимка от галерията</button></div>
+ </div>
+ <div id="scCrop" style="flex:1;display:flex;flex-direction:column" hidden>
+  <div class="cbox" id="cbox"><canvas id="cCanvas"></canvas><svg id="cSvg"></svg></div>
+  <div class="fchips" id="fchips"></div>
+  <div class="crow">
+   <button class="gh" id="cRetake">Отново</button>
+   <button class="gh" id="cRot" aria-label="Завърти">↻</button>
+   <button class="gh" id="cAll">Целия кадър</button>
+   <button class="b1" id="cOk">Готово</button>
+  </div>
+ </div>
+ <input type="file" id="scFile" accept="image/*" capture="environment" hidden>
+ <input type="file" id="scPick" accept="image/*" multiple hidden>
+</section>
+
+<style>
+#modal,#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:grid;place-items:center;padding:16px}
+#sheet{place-items:end center;padding:0}
+.mb{background:var(--bg);border-radius:20px;padding:20px;width:min(440px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mb h3{margin:0 0 6px;font-size:20px}.mb p{margin:0 0 12px;color:var(--mut)}
+.mb input,.mb textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.mb .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.sh{background:var(--bg);border-radius:24px 24px 0 0;width:min(620px,100%);max-height:88vh;overflow:auto;padding:10px 20px calc(22px + var(--safe-b))}
+.sh .grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sh h3{margin:0 0 10px;font-size:19px}
+.mi{display:flex;width:100%;justify-content:flex-start;gap:14px;border-radius:12px;padding:0 10px;min-height:52px;font-weight:600}
+.mi:hover{background:var(--soft)}
+.ocrt{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px;font-size:15px;line-height:1.55;max-height:46vh;overflow:auto;width:100%;border:0;min-height:120px;resize:vertical}
+.sig{width:100%;height:200px;border:2px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;display:block}
+.tgl{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+.tgl input{width:22px;height:22px;accent-color:var(--p);flex:none;margin-top:2px}
+.tgl small{display:block;color:var(--mut)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;min-height:40px;border-radius:9px}.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;z-index:40;font-weight:600;max-width:90vw;text-align:center}
+</style>
+<div id="modal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mT"><h3 id="mT"></h3><p id="mP"></p><div id="mI"></div><div class="row"><button class="b3" id="mC">Отказ</button><button class="b1" id="mO">Добре</button></div></div></div>
+<div id="sheet" hidden><div class="sh" role="dialog" aria-modal="true"><div class="grip"></div><div id="shBody"></div></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

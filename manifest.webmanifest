@@ -1,0 +1,173 @@
+{
+  "name": "All You Can File",
+  "short_name": "All You Can File",
+  "description": "Отваря всичко: PDF, Word, Excel, снимки, аудио, архиви. Скенер, подпис, обединяване. Без реклами.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "bg",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B6E79",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "application/pdf",
+            ".pdf",
+            "image/*",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".webp",
+            ".gif",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            ".docx",
+            "application/msword",
+            ".doc",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".xlsx",
+            "application/vnd.ms-excel",
+            ".xls",
+            "application/vnd.oasis.opendocument.spreadsheet",
+            ".ods",
+            "application/vnd.oasis.opendocument.text",
+            ".odt",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            ".pptx",
+            "text/*",
+            ".txt",
+            ".csv",
+            ".json",
+            ".md",
+            ".heic",
+            "image/heic",
+            "audio/*",
+            "video/*",
+            ".mp3",
+            ".m4a",
+            ".ogg",
+            ".opus",
+            ".mp4",
+            "application/zip",
+            ".zip",
+            ".eml",
+            "message/rfc822",
+            ".p7s",
+            ".p7m",
+            "application/pkcs7-mime",
+            "application/pkcs7-signature",
+            ".epub",
+            ".rtf",
+            ".ics",
+            ".vcf",
+            "*/*"
+          ]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "application/vnd.ms-excel": [
+          ".xls"
+        ],
+        "application/vnd.oasis.opendocument.spreadsheet": [
+          ".ods"
+        ],
+        "application/vnd.oasis.opendocument.text": [
+          ".odt"
+        ],
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [
+          ".pptx"
+        ],
+        "text/csv": [
+          ".csv"
+        ],
+        "text/plain": [
+          ".txt"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/heic": [
+          ".heic",
+          ".heif"
+        ],
+        "application/zip": [
+          ".zip"
+        ],
+        "message/rfc822": [
+          ".eml"
+        ],
+        "application/pkcs7-signature": [
+          ".p7s"
+        ],
+        "application/pkcs7-mime": [
+          ".p7m"
+        ],
+        "application/epub+zip": [
+          ".epub"
+        ],
+        "application/rtf": [
+          ".rtf"
+        ],
+        "audio/mpeg": [
+          ".mp3"
+        ],
+        "audio/mp4": [
+          ".m4a"
+        ],
+        "video/mp4": [
+          ".mp4"
+        ]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}
