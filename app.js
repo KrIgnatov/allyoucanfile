@@ -425,7 +425,7 @@ async function closeViewer(force){
 }
 function msg(t,p,btns=''){$('#stage').innerHTML='<div class="msg"><h2>'+esc(t)+'</h2><p>'+esc(p)+'</p>'+btns+'</div>'}
 function setBar(items){
- $('#vbar').innerHTML=items.map((it,i)=>it.sw?'<button class="sw" data-b="'+i+'" style="background:'+it.sw+'" aria-pressed="'+!!it.on+'" aria-label="'+esc(it.label)+'"></button>':'<button data-b="'+i+'" class="'+(it.pri?'pri':'')+'"'+(it.on!=null?' aria-pressed="'+!!it.on+'"':'')+'>'+(it.icon||'')+esc(it.label)+'</button>').join('');
+ $('#vbar').innerHTML=items.map((it,i)=>it.sw?'<button class="sw" data-b="'+i+'" style="background:'+it.sw+'" aria-pressed="'+!!it.on+'" aria-label="'+esc(it.label)+'"></button>':'<button data-b="'+i+'" class="'+(it.pri?'pri':'')+(it.io?' io':'')+'"'+(it.on!=null?' aria-pressed="'+!!it.on+'"':'')+(it.io?' aria-label="'+esc(it.label)+'" title="'+esc(it.label)+'">'+(it.icon||''):'>'+(it.icon||'')+esc(it.label))+'</button>').join('');
  $('#vbar').onclick=e=>{const b=e.target.closest('[data-b]');if(b)items[+b.dataset.b].fn(b)};
  $('#vbar').hidden=!items.length;
 }
@@ -718,13 +718,13 @@ async function viewDocx(){
 function fmt(cmd,arg){document.execCommand(cmd,false,arg);cur.dirty=true;$('#paper')&&$('#paper').focus()}
 function docBar(){
  if(cur.edit&&cur.kind==='docx'){setBar([
-  {label:_t('Удебели'),icon:'<b style="font-size:19px;line-height:22px">B</b>',fn:()=>fmt('bold')},
-  {label:_t('Курсив'),icon:'<i style="font-size:19px;line-height:22px;font-family:Georgia,serif">I</i>',fn:()=>fmt('italic')},
-  {label:_t('Подчертай'),icon:'<u style="font-size:19px;line-height:22px">U</u>',fn:()=>fmt('underline')},
-  {label:_t('Заглавие'),icon:'<b style="font-size:17px;line-height:22px">H</b>',fn:()=>{const b=document.queryCommandValue('formatBlock');fmt('formatBlock',/h2/i.test(b)?'p':'h2')}},
-  {label:_t('Списък'),icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',fn:()=>fmt('insertUnorderedList')},
-  {label:_t('Номера'),icon:'<b style="font-size:15px;line-height:22px">1.</b>',fn:()=>fmt('insertOrderedList')},
-  {label:_t('Готово'),icon:IC.ok,pri:true,fn:()=>toggleEdit()},{label:_t('Запази'),icon:IC.save,fn:()=>saveCurrent()}]);
+  {label:_t('Удебели'),io:true,icon:'<b style="font-size:19px;line-height:22px">B</b>',fn:()=>fmt('bold')},
+  {label:_t('Курсив'),io:true,icon:'<i style="font-size:19px;line-height:22px;font-family:Georgia,serif">I</i>',fn:()=>fmt('italic')},
+  {label:_t('Подчертай'),io:true,icon:'<u style="font-size:19px;line-height:22px">U</u>',fn:()=>fmt('underline')},
+  {label:_t('Заглавие'),io:true,icon:'<b style="font-size:17px;line-height:22px">H</b>',fn:()=>{const b=document.queryCommandValue('formatBlock');fmt('formatBlock',/h2/i.test(b)?'p':'h2')}},
+  {label:_t('Списък'),io:true,icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',fn:()=>fmt('insertUnorderedList')},
+  {label:_t('Номера'),io:true,icon:'<b style="font-size:15px;line-height:22px">1.</b>',fn:()=>fmt('insertOrderedList')},
+  {label:_t('Запази'),icon:IC.save,pri:true,fn:()=>saveCurrent()}]);
   $('#vbar').onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()};return}
  $('#vbar').onpointerdown=null;
  const extra=cur.edit&&cur.kind==='sheet'?[{label:_t('+ Редове'),icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M12 15v6M9 18h6"/></svg>',fn:()=>{const ws=cur.wb.Sheets[cur.sheet];const R=XLSX.utils.decode_range(ws['!ref']||'A1:J1');R.e.r+=20;ws['!ref']=XLSX.utils.encode_range(R);drawSheet();cur.dirty=true}},{label:_t('+ Колона'),icon:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M15 12h6M18 9v6"/></svg>',fn:()=>{const ws=cur.wb.Sheets[cur.sheet];const R=XLSX.utils.decode_range(ws['!ref']||'A1:A1');R.e.c+=1;ws['!ref']=XLSX.utils.encode_range(R);drawSheet();cur.dirty=true}}]:[];
@@ -894,7 +894,7 @@ async function toggleEdit(){
   if(cur.kind==='text'){const ta=$('#ta');if(ta){cur.text=ta.value}viewTextAfterEdit()}
   return}
  cur.edit=true;
- if(cur.kind==='docx'){$('#paper').contentEditable='true';$('#paper').focus();toast(_t('Пиши директно в документа. Снимките и сложното оформление може да не се запазят.'),4000);docBar()}
+ if(cur.kind==='docx'){$('#paper').contentEditable='true';$('#paper').dataset.ph=_t('Започни да пишеш тук…');$('#paper').focus();if(!cur.isNew)toast(_t('Пиши директно в документа. Снимките и сложното оформление може да не се запазят.'),4000);docBar()}
  else if(cur.kind==='sheet'){drawSheet();docBar();toast(_t('Докосни клетка и пиши'),2500)}
  else if(cur.kind==='text'){$('#stage').innerHTML='<div class="paper" style="padding:0"><textarea class="txt" id="ta" spellcheck="false"></textarea></div>';const ta=$('#ta');ta.value=cur.text;ta.oninput=()=>{cur.dirty=true};ta.focus();setBar([{label:_t('Готово'),icon:IC.ok,pri:true,fn:()=>toggleEdit()},{label:_t('Запази'),icon:IC.save,fn:()=>saveCurrent()}])}
 }
